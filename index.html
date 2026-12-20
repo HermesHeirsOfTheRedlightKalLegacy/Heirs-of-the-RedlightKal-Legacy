@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131e">
+  <meta name="description" content="Heirs of the Red Light, Kal Legacy. Erkunde die Burg der Drei Feuer, wähle deine Klasse und erlebe die erste Entscheidung der Belagerung.">
+  <title>Heirs of the Red Light | Kal Legacy · MMORPG</title>
+  <link rel="icon" href="assets/siegel.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/cinzel.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/athene.webp" as="image">
+  <link rel="stylesheet" href="stil.css">
+  <script defer src="welt.js"></script>
+</head>
+<body>
+<a class="skip" href="#spielwelt" data-i="skip">Zum Inhalt</a>
+<svg aria-hidden="true" focusable="false" class="icons" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="discord" viewBox="0 0 24 24">
+    <path stroke="none" fill="currentColor" fill-rule="evenodd" d="M20.32 4.37A19.79 19.79 0 0 0 15.4 2.85l-.62 1.27a17.91 17.91 0 0 0-5.56 0l-.64-1.27a20 20 0 0 0-4.9 1.52C.57 9.02-.27 13.56.07 18.02a20.05 20.05 0 0 0 6 3.04l1.22-2.03a12.7 12.7 0 0 1-1.9-.94l.46-.36a14.39 14.39 0 0 0 12.3 0l.46.36c-.61.36-1.24.67-1.9.94l1.22 2.03a19.72 19.72 0 0 0 6-3.04c.42-5.17-.82-9.64-3.61-13.65ZM8 15.52c-1.17 0-2.13-1.1-2.13-2.46 0-1.36.94-2.47 2.13-2.47 1.2 0 2.16 1.12 2.13 2.47 0 1.36-.93 2.46-2.13 2.46Zm8 0c-1.17 0-2.13-1.1-2.13-2.46 0-1.36.94-2.47 2.13-2.47 1.2 0 2.16 1.12 2.13 2.47 0 1.36-.93 2.46-2.13 2.46Z"/>
+  </symbol>
+  <symbol id="compass" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11.5"/><path d="M16 1v5M16 26v5M1 16h5m20 0h5M8 8l2.4 2.4M24 24l-2.4-2.4"/><path d="m22.5 9.5-3.9 9.1-9.1 3.9 3.9-9.1Z"/><path d="m22.5 9.5-3.9 9.1-5.2-5.2Z" fill="currentColor"/></symbol>
+  <symbol id="book" viewBox="0 0 32 32"><path d="M16 9C13 6 8 5 3 6v19c5-1 10 0 13 3 3-3 8-4 13-3V6c-5-1-10 0-13 3Zm0 0v19M7 11q3 0 5 1.5M7 16q3 0 5 1.5M25 11q-3 0-5 1.5M25 16q-3 0-5 1.5"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.25" ry="9.6"/><path d="M2.6 12h18.8M4.6 6.2C9 8 15 8 19.4 6.2M4.6 17.8C9 16 15 16 19.4 17.8"/></symbol>
+  <symbol id="temple" viewBox="0 0 36 36"><path d="M3 13 18 4l15 9H3ZM6 16h24M4 29h28M2 32h32M8 18v8m6-8v8m8-8v8m6-8v8"/><circle cx="18" cy="10" r="1"/></symbol>
+  <symbol id="ship" viewBox="0 0 36 36"><path d="M3 22c9 3 21 3 30-1-1 5-6 8-11 8H12c-4 0-7-2-9-7ZM17 4v20M14 7 6 19h8ZM20 5c6 4 9 10 9 14l-9 2c2-7 1-12 0-16ZM5 32q3-2 6 0t6 0 6 0 6 0"/></symbol>
+  <symbol id="bridge" viewBox="0 0 36 36"><path d="M2 14q16-10 32 0v5q-16-9-32 0ZM4 18v10h4v-5a10 10 0 0 1 20 0v5h4V18M3 12V8h4v3M29 11V8h4v4M2 31q4-3 8 0t8 0 8 0 8 0M15 23l3-6 3 6"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 5v6h6M3.3 11a9 9 0 1 1 2.4 7"/></symbol>
+  <symbol id="sprig" viewBox="0 0 112 26">
+    <path d="M1 17C46 18 80 15 109 4" stroke-width="1" stroke="currentColor" fill="none"/>
+    <path d="M101 7Q109 8 112 1Q104 1 101 7ZM92 10Q99 6 98 0Q91 4 92 10ZM90 11Q101 9 105 13Q98 18 90 11ZM82 13Q86 5 81 1Q76 8 82 13ZM77 14Q86 12 92 19Q83 21 77 14ZM68 15Q71 7 61 4Q61 11 68 15ZM62 16Q70 15 76 22Q66 24 62 16ZM54 16Q51 9 42 9Q44 15 54 16ZM45 18Q54 16 60 23Q51 25 45 18ZM36 17Q31 12 22 13Q28 17 36 17ZM26 18Q35 16 43 23Q34 24 26 18Z" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="laurel" viewBox="0 0 82 116">
+    <path d="M76 113C26 100 8 65 34 19" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path fill="currentColor" stroke="none" d="M32 24Q35 4 50 0Q45 18 32 24ZM26 39Q14 24 25 11Q29 23 26 39ZM26 41Q30 24 45 22Q40 35 26 41ZM23 56Q9 47 10 30Q22 38 23 56ZM23 58Q23 44 39 36Q36 52 23 58ZM26 72Q7 67 3 50Q17 56 26 72ZM26 73Q20 61 36 50Q38 62 26 73ZM34 85Q16 85 6 70Q22 72 34 85ZM35 85Q26 75 38 62Q43 73 35 85ZM44 96Q27 100 14 88Q31 87 44 96ZM45 97Q36 86 43 74Q52 81 45 97ZM59 106Q44 114 28 103Q45 100 59 106ZM60 106Q46 100 52 86Q63 91 60 106ZM77 113Q63 119 48 115Q62 109 77 113ZM73 111Q62 105 65 94Q75 99 73 111Z"/>
+  </symbol>
+</svg>
+<header class="topbar">
+  <div class="topinner">
+    <a class="brand" href="#start" aria-label="Kal Legacy"><img src="assets/siegel.svg" alt="" width="58" height="55">Kal Legacy</a>
+    <nav id="hauptmenu" data-label="navigation" aria-label="Hauptnavigation">
+      <a href="#start" aria-current="location" data-i="start">Startseite</a>
+      <a href="#spielwelt" data-i="world">Spielwelt</a>
+      <a href="#klassen" data-i="classes">Klassen</a>
+      <a href="#chronik" data-i="story">Chronik</a>
+      <a href="#galerie" data-i="gallery">Galerie</a>
+    </nav>
+    <div class="tools">
+      <div class="lang-wrap">
+        <button class="lang" id="lang" aria-haspopup="true" aria-expanded="false" aria-controls="lang-options" aria-label="Sprache wählen" data-label="language"><svg class="icon"><use href="#globe"/></svg><span>DE</span><i></i></button>
+        <div class="lang-options" id="lang-options" hidden>
+          <button type="button" lang="de" data-language="de" aria-pressed="true">Deutsch</button>
+          <button type="button" lang="en" data-language="en" aria-pressed="false">English</button>
+        </div>
+      </div>
+      <a class="discord btn" target="_blank" rel="noopener noreferrer" href="https://discord.com/channels/1570509189246222477/1570510719450095727" data-label="discord" aria-label="Discord-Update-Log für Mitglieder öffnen">
+        <svg class="icon"><use href="#discord"/></svg><span>Discord</span>
+      </a>
+      <button class="menubtn" aria-expanded="false" aria-controls="hauptmenu" data-label="menu" aria-label="Menü"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<main id="start">
+<section class="hero" aria-labelledby="titel" data-god="athene">
+  <div class="scenery" aria-hidden="true"><img src="assets/athene.webp" width="2048" height="1024" alt="" fetchpriority="high" id="keyart"></div>
+  <div class="shine" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1 id="titel" lang="en" aria-label="Heirs of the Red Light">
+        <span class="heirs"><svg class="laurel" aria-hidden="true"><use href="#laurel"/></svg><span class="goldtype">Heirs</span><svg class="laurel mirror" aria-hidden="true"><use href="#laurel"/></svg></span>
+        <span class="ofthe"><i></i>of the<i></i></span>
+        <span class="redlight goldtype">Red Light</span>
+      </h1>
+      <div class="filigree" aria-hidden="true"><i></i><b></b><i></i></div>
+      <p class="hook" aria-live="polite">Neun Schläge rufen die Wache.<br>Der zehnte öffnet dem Feind das Tor.</p>
+      <div class="actions">
+        <a class="btn filled" href="#spielwelt"><svg class="icon"><use href="#compass"/></svg><span data-i="explore">Spielwelt entdecken</span></a>
+        <a class="btn dark" href="#chronik"><svg class="icon"><use href="#book"/></svg><span data-i="read">Chronik lesen</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="deities" role="group" data-label="selectGod" aria-label="Titelmotiv wechseln">
+    <div class="current-god"><span id="god-name" aria-live="polite">Athene</span><i aria-hidden="true"></i></div>
+    <button data-deity="athene" aria-label="Athene" aria-pressed="true"><span class="face"><img src="assets/athene.webp" alt=""></span></button>
+    <button data-deity="zeus" aria-label="Zeus" aria-pressed="false"><span class="face"><img src="assets/zeus.webp" alt=""></span></button>
+    <button data-deity="poseidon" aria-label="Poseidon" aria-pressed="false"><span class="face"><img src="assets/poseidon.webp" alt=""></span></button>
+    <button data-deity="hades" aria-label="Hades" aria-pressed="false"><span class="face"><img src="assets/hades.webp" alt=""></span></button>
+  </div>
+  <div class="meander" aria-hidden="true"><span><i></i></span></div>
+</section>
+<section id="spielwelt" class="world block" aria-labelledby="world-head">
+  <div class="wrap">
+    <h2 class="display" id="world-head"><svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg><span data-i="worldHead">Die Burg der Drei Feuer</span><svg class="sprig mirror" aria-hidden="true"><use href="#sprig"/></svg></h2>
+    <p class="intro" data-i="worldCopy">Im Westen landet die Flotte. Im Osten wartet das Heer. Der Verrat beginnt innerhalb der Mauern.</p>
+    <div class="places">
+      <button class="place" data-view="burg" aria-haspopup="dialog">
+        <img src="assets/burg.webp" alt="" width="1672" height="941">
+        <span class="place-title"><svg class="icon"><use href="#temple"/></svg><span data-i="city">Die Zitadelle</span></span>
+        <span class="inspect"><svg class="icon"><use href="#expand"/></svg></span>
+      </button>
+      <button class="place" data-view="strand" aria-haspopup="dialog">
+        <img src="assets/strand.webp" alt="" width="1672" height="941">
+        <span class="place-title"><svg class="icon"><use href="#ship"/></svg><span data-i="coast">Der Weststrand</span></span>
+        <span class="inspect"><svg class="icon"><use href="#expand"/></svg></span>
+      </button>
+      <button class="place" data-view="bruecke" aria-haspopup="dialog">
+        <img src="assets/bruecke.webp" alt="" width="1672" height="941">
+        <span class="place-title"><svg class="icon"><use href="#bridge"/></svg><span data-i="bridge">Die Ostbrücke</span></span>
+        <span class="inspect"><svg class="icon"><use href="#expand"/></svg></span>
+      </button>
+    </div>
+    <p class="note"><span data-i="levels">Stufe 1 bis 30</span><i></i><span data-i="mainCount">10 Hauptaufträge</span><i></i><span data-i="sideCount">7 Nebenaufträge</span><i></i><span data-i="endCount">3 Ausgänge</span></p>
+  </div>
+</section>
+<section id="klassen" class="roles block" aria-labelledby="classes-head">
+ <div class="wrap role-wrap">
+   <div class="role-art">
+     <div class="zodiac" aria-hidden="true"><b></b><i></i></div>
+     <img src="assets/knight.webp" alt="Goldener Löwengeist" loading="lazy" width="1536" height="1024" id="spirit">
+   </div>
+   <div class="role-info">
+     <div class="label" data-i="classes">Klassen</div>
+     <h2 class="display" id="classes-head" data-i="classesHead">Wähle deine Klasse</h2>
+     <div class="classes" data-label="classes" aria-label="Klassen" role="group">
+       <button aria-pressed="true" data-class="knight">Knight</button>
+       <button aria-pressed="false" data-class="archer">Archer</button>
+       <button aria-pressed="false" data-class="mage">Mage</button>
+       <button aria-pressed="false" data-class="thief">Thief</button>
+     </div>
+     <div class="role-text" aria-live="polite">
+       <h3 id="role-name">Der goldene Löwe</h3>
+       <p id="role-detail">Wenn am Tor die erste Reihe bricht, stehst du in der Lücke. Als Knight kämpfst du im Nahkampf und hältst Gegner von deinen Gefährten fern.</p>
+     </div>
+   </div>
+ </div>
+</section>
+<section id="chronik" class="story block" aria-labelledby="story-head">
+ <div class="wrap narrative">
+  <div class="story-copy">
+    <div class="label" data-i="storyLabel">Chronik der Rückkehrer</div>
+    <h2 class="display" id="story-head" data-i="storyHead">Der zehnte Schlag</h2>
+    <p data-i="storyText">Beim dritten Glockenschlag setzt der Schmied einen Niet. Beim sechsten wendet er den Schild. Beim neunten hält er den Hammer in der Luft. In der Pause hört er sonst das Meer. Heute hört er einen zehnten Schlag.</p>
+    <p data-i="storyText2">Du kommst bei Eleni zu dir. Unter einem Brotkorb glimmt noch eine Kohle. Neben dem Herd friert ein Junge. Draußen ruft die Wache nach Holz für die Pumpen. Die trockenen Scheite reichen nur für ein Feuer.</p>
+    <div class="choose">
+      <h3 data-i="choose">Wer bekommt das Holz?</h3>
+      <div class="paths">
+       <button class="btn dark" data-branch="hearth" data-i="firstChoice">Am Herd lassen</button>
+       <button class="btn dark" data-branch="guard" data-i="secondChoice">Zur Wache bringen</button>
+      </div>
+      <div class="answer" aria-live="polite" tabindex="-1" hidden>
+       <p id="effect"></p>
+       <button id="retry"><svg class="icon"><use href="#reset"/></svg><span data-i="again">Anderen Weg lesen</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="story-picture"><img src="assets/eleni.webp" loading="lazy" alt="Eleni reicht dir eine Laterne." data-alt="eleni" width="1536" height="1024"></div>
+ </div>
+</section>
+<section class="gallery block" id="galerie" aria-labelledby="gallery-head">
+  <div class="wrap">
+    <h2 class="display" id="gallery-head"><svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg><span data-i="gallery">Galerie</span><svg class="sprig mirror" aria-hidden="true"><use href="#sprig"/></svg></h2>
+    <p class="intro" data-i="galleryCopy">Konzeptbilder der Belagerung und Illustrationen der Götter aus Kal Legacy.</p>
+    <div class="gallery-grid">
+      <button class="framed" data-view="kai" aria-haspopup="dialog"><img src="assets/kai.webp" loading="lazy" alt="Der stumme Kai" data-alt="kai" width="1672" height="941"></button>
+      <button class="framed" data-view="tor" aria-haspopup="dialog"><img src="assets/tor.webp" loading="lazy" alt="Der Wachwechsel" data-alt="tor" width="1672" height="941"></button>
+      <button class="framed" data-view="heer" aria-haspopup="dialog"><img src="assets/heer.webp" loading="lazy" alt="Die Legion vor der Brücke" data-alt="heer" width="1672" height="941"></button>
+      <button class="framed" data-view="athene" aria-haspopup="dialog"><img src="assets/athene.webp" loading="lazy" alt="Athene" data-alt="athene" width="2048" height="1024"></button>
+      <button class="framed" data-view="zeus" aria-haspopup="dialog"><img src="assets/zeus.webp" loading="lazy" alt="Zeus" width="2048" height="1024"></button>
+      <button class="framed" data-view="poseidon" aria-haspopup="dialog"><img src="assets/poseidon.webp" loading="lazy" alt="Poseidon" width="2048" height="1024"></button>
+      <button class="framed" data-view="hades" aria-haspopup="dialog"><img src="assets/hades.webp" loading="lazy" alt="Hades" width="2048" height="1024"></button>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+   <div class="signature"><img src="assets/siegel.svg" alt="" width="48" height="44"><div>Heirs of the Red Light <span>Kal Legacy</span></div></div>
+   <a href="#start" data-i="top">Zum Seitenanfang</a>
+   <a href="https://discord.com/channels/1570509189246222477/1570510719450095727" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#discord"/></svg><span data-i="channel">Update-Log für Mitglieder</span></a>
+  </div>
+</footer>
+<dialog id="viewer" aria-labelledby="caption" aria-describedby="image-description">
+ <div class="lightbox">
+  <button class="close" data-label="close" aria-label="Schließen" autofocus><svg class="icon"><use href="#cross"/></svg></button>
+  <div class="viewpane"><img id="large-image" alt=""></div>
+  <div class="captionbar">
+    <div aria-live="polite"><h2 class="display" id="caption"></h2><p id="image-description"></p></div>
+    <div class="gallery-controls"><button type="button" class="text-btn" id="previous" data-i="prev">Zurück</button><button type="button" class="text-btn" id="next" data-i="next">Weiter</button></div>
+  </div>
+ </div>
+</dialog>
+</body>
+</html>
