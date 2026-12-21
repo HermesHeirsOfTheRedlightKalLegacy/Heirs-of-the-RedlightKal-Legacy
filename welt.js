@@ -11,7 +11,19 @@
     skip: 'Skip to content', navigation: 'Main navigation', menu: 'Menu', language: 'Choose a language',
     start: 'Home', world: 'World', classes: 'Classes', story: 'Chronicle', gallery: 'Gallery',
     explore: 'Explore the world', read: 'Read the story', selectGod: 'Change the featured deity',
-    discord: 'Open the Discord update log for members', channel:'Updates for members', top:'Back to top',
+    discord: 'Join our Discord', channel:'Updates for members', top:'Back to top',
+    systems:'Features', bench:'Behind the scenes', topics:'Showroom topics', weather:'Citadel weather',
+    gear:'Gear', weapons:'Weapons', interface:'HUD styles', enlarge:'Enlarge preview', sun:'Sun', snow:'Snow',
+    split:'Share of the sunny view', variants:'Preview variants', original:'View Discord post',
+    curated:'Selected posts from our Discord, illustrated with artwork and images from development.',
+    toRelease:'The road to release', roadOriginal:'Original plan from 12 November 2026',
+    roadIntro:'The original Discord roadmap takes us from reconstruction to release in eight steps. Some stages overlap. A release date has yet to be announced.',
+    jumpStatus:'See what’s in the game', testBuild:'PC · Development build', featuresHeading:'Systems & features',
+    search:'Search features', filter:'Development status', ready:'In the build', planned:'Planned',
+    clear:'Clear search', player:'Game account', signUp:'Create game account', signIn:'Sign in',
+    benefit:'Your game ID works here too. Sign in to view your characters, classes and levels.',
+    notOpen:'Public registration and sign-in are closed for now. When access opens, you’ll be able to view your characters here with your game ID.',
+    join:'Join our Discord',
     worldHead: 'Citadel of the Three Flames',
     worldCopy: 'The fleet lands in the west. The army waits in the east. The betrayal begins within the walls.',
     city: 'The Citadel', coast: 'The Western Shore', bridge: 'The Eastern Bridge',
@@ -147,6 +159,7 @@
     toggle($$('[data-language]'),$('[data-language="'+root.lang+'"]'));
     banner();showClass();decide();
     if (gallery.open) showSlide();
+    document.dispatchEvent(new Event('heirs-language'));
   }
 
   function showSlide() {
@@ -201,7 +214,7 @@
   });
   $('#previous').onclick=()=>step(-1);
   $('#next').onclick=()=>step(1);
-  $('.close').onclick=()=>gallery.close();
+  $('#viewer .close').onclick=()=>gallery.close();
   gallery.addEventListener('click',e=>{if(e.target===gallery) gallery.close()});
   gallery.addEventListener('keydown',e=>{
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
@@ -227,7 +240,7 @@
     if(!e.target.closest('.topbar') && (isExpanded(menu)||isExpanded(langBtn)))menus(null);
   });
   document.addEventListener('keydown',e=>{
-    if (e.key!=='Escape' || gallery.open)return;
+    if (e.key!=='Escape' || gallery.open || $('#dev-lightbox').open)return;
     const selected=[langBtn,menu].find(isExpanded);
     if(selected){menus(null);selected.focus()}
   });
@@ -251,6 +264,8 @@
   addEventListener('load',refresh);
   let pref='de';
   try {pref=localStorage.getItem('heirs.lang') || 'de'}catch{}
+  const requested = new URLSearchParams(location.search).get('lang');
+  if(requested==='de' || requested==='en') pref=requested;
   changeLanguage(pref);
   refresh();
 })();

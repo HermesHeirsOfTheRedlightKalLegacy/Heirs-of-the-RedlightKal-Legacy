@@ -2,6 +2,8 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07131e">
   <meta name="description" content="Heirs of the Red Light, Kal Legacy. Erkunde die Burg der Drei Feuer, wähle deine Klasse und erlebe die erste Entscheidung der Belagerung.">
@@ -10,11 +12,20 @@
   <link rel="preload" href="assets/cinzel.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/athene.webp" as="image">
   <link rel="stylesheet" href="stil.css">
+  <link rel="stylesheet" href="portal.css">
+  <script defer src="portal.js"></script>
   <script defer src="welt.js"></script>
+  <script defer src="entwicklung.js"></script>
 </head>
 <body>
 <a class="skip" href="#spielwelt" data-i="skip">Zum Inhalt</a>
 <svg aria-hidden="true" focusable="false" class="icons" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="player" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+  <symbol id="weapon" viewBox="0 0 24 24"><path d="m3 21 5-5m-4-4 8 8m-6-6L17 3l4 0v4L10 18M17 7l-8 8"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="1"/><path d="M5 8h6M5 11h3M8 21h8m-4-3v3m6-11v5"/></symbol>
+  <symbol id="armor" viewBox="0 0 24 24"><path d="m3 5 5-3 4 3 4-3 5 3-2 6-4 8-3 3-3-3-4-8zM3 5l5 4 4 1 4-1 5-4m-9 5v12M8 2v7m8-7v7"/></symbol>
+  <symbol id="find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></symbol>
   <symbol id="discord" viewBox="0 0 24 24">
     <path stroke="none" fill="currentColor" fill-rule="evenodd" d="M20.32 4.37A19.79 19.79 0 0 0 15.4 2.85l-.62 1.27a17.91 17.91 0 0 0-5.56 0l-.64-1.27a20 20 0 0 0-4.9 1.52C.57 9.02-.27 13.56.07 18.02a20.05 20.05 0 0 0 6 3.04l1.22-2.03a12.7 12.7 0 0 1-1.9-.94l.46-.36a14.39 14.39 0 0 0 12.3 0l.46.36c-.61.36-1.24.67-1.9.94l1.22 2.03a19.72 19.72 0 0 0 6-3.04c.42-5.17-.82-9.64-3.61-13.65ZM8 15.52c-1.17 0-2.13-1.1-2.13-2.46 0-1.36.94-2.47 2.13-2.47 1.2 0 2.16 1.12 2.13 2.47 0 1.36-.93 2.46-2.13 2.46Zm8 0c-1.17 0-2.13-1.1-2.13-2.46 0-1.36.94-2.47 2.13-2.47 1.2 0 2.16 1.12 2.13 2.47 0 1.36-.93 2.46-2.13 2.46Z"/>
   </symbol>
@@ -45,6 +56,9 @@
       <a href="#klassen" data-i="classes">Klassen</a>
       <a href="#chronik" data-i="story">Chronik</a>
       <a href="#galerie" data-i="gallery">Galerie</a>
+      <a href="#showroom" lang="en">Dev Showroom</a>
+      <a href="#road2offi" lang="en">Road2Offi</a>
+      <a href="#systeme" data-i="systems">Features</a>
     </nav>
     <div class="tools">
       <div class="lang-wrap">
@@ -54,9 +68,10 @@
           <button type="button" lang="en" data-language="en" aria-pressed="false">English</button>
         </div>
       </div>
-      <a class="discord btn" target="_blank" rel="noopener noreferrer" href="https://discord.com/channels/1570509189246222477/1570510719450095727" data-label="discord" aria-label="Discord-Update-Log für Mitglieder öffnen">
+      <a class="discord btn" target="_blank" rel="noopener noreferrer" href="https://discord.gg/3mjRfKVjGZ" data-label="discord" aria-label="Discord beitreten">
         <svg class="icon"><use href="#discord"/></svg><span>Discord</span>
       </a>
+      <a class="btn filled user-button" href="#konto" aria-label="Userpanel" data-account=""><svg class="icon"><use href="#player"/></svg><span>Userpanel</span></a>
       <button class="menubtn" aria-expanded="false" aria-controls="hauptmenu" data-label="menu" aria-label="Menü"><i></i><i></i><i></i></button>
     </div>
   </div>
@@ -172,14 +187,116 @@
     </div>
   </div>
 </section>
+<section id="showroom" class="block workshop" aria-labelledby="dev-heading">
+  <div class="meander" aria-hidden="true"><span><i></i></span></div>
+  <div class="wrap">
+    <div class="dev-head">
+      <div>
+        <div class="label" data-i="bench">Aus der Entwicklung</div>
+        <h2 class="display" lang="en" id="dev-heading">Dev Showroom</h2>
+      </div>
+      <a class="channel-link" href="https://discord.com/channels/1570509189246222477/1570511100745748501" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#discord"/></svg>#dev-showroom <span aria-hidden="true">↗</span></a>
+    </div>
+    <div id="show-topics" role="group" data-label="topics" aria-label="Showroom-Themen" class="dev-tabs">
+      <button data-topic="weather" aria-pressed="true"><svg class="icon"><use href="#temple"/></svg><span data-i="weather">Burgwetter</span></button>
+      <button data-topic="sets" aria-pressed="false"><svg class="icon"><use href="#armor"/></svg><span data-i="gear">Ausrüstung</span></button>
+      <button data-topic="weapons" aria-pressed="false"><svg class="icon"><use href="#weapon"/></svg><span data-i="weapons">Waffen</span></button>
+      <button data-topic="ui" aria-pressed="false"><svg class="icon"><use href="#screen"/></svg><span data-i="interface">HUD-Stile</span></button>
+    </div>
+    <div class="show-stage">
+      <div class="dev-visual" data-kind="weather">
+        <button id="enlarge" data-label="enlarge" aria-label="Motiv vergrößern" aria-haspopup="dialog">
+          <img id="dev-picture" src="assets/gate-54.jpg" alt="Schnee am Wachhoftor" width="1440" height="810" loading="lazy">
+          <img id="dev-before" loading="lazy" src="assets/gate-0.jpg" alt="" width="1440" height="810">
+          <span class="magnify"><svg class="icon"><use href="#expand"/></svg></span>
+        </button>
+        <div id="split">
+          <span class="split-label" data-i="sun">Sonne</span><span class="split-label right" data-i="snow">Schnee</span>
+          <span class="divider" aria-hidden="true"><b>‹ ›</b></span>
+          <input id="compare" type="range" min="0" max="100" step="1" value="48" data-label="split" aria-label="Anteil der sonnigen Ansicht">
+        </div>
+      </div>
+      <div class="stage-copy">
+        <span class="post-date" id="dev-date">19. Dezember 2026</span>
+        <h3 id="dev-title" aria-live="polite">Winter am Wachhoftor</h3>
+        <p id="dev-desc">Zieh den goldenen Griff über das Tor. Die Ziegel verschwinden unter dem Schnee, doch der Durchgang bleibt frei.</p>
+        <div id="variants" role="group" data-label="variants" aria-label="Bildvarianten"></div>
+        <a id="post" class="channel-link" href="https://discord.com/channels/1570509189246222477/1570511100745748501/1583897712967942234" target="_blank" rel="noopener noreferrer"><span data-i="original">Zum Discord-Beitrag</span> <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <p class="dev-note" data-i="curated">Ausgewählte Beiträge aus dem Discord. Die Vergleichsbilder stammen aus der Spielentwicklung.</p>
+  </div>
+</section>
+<section id="road2offi" class="block road" aria-labelledby="road-heading">
+  <div class="wrap road-grid">
+    <div class="road-intro">
+      <div class="label" data-i="toRelease">Der Weg zum Release</div>
+      <h2 class="display" id="road-heading" lang="en">Road2Offi Release</h2>
+      <p data-i="roadIntro">Der erste Plan aus dem Discord führt in acht Etappen vom Wiederaufbau bis zur Veröffentlichung. Manche Arbeiten laufen parallel. Ein Release-Termin steht noch aus.</p>
+      <a class="channel-link" id="road-source" href="https://discord.com/channels/1570509189246222477/1570510924157292604/1570569745973907618" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#discord"/></svg><span data-i="roadOriginal">Originalplan vom 12. November 2026</span> ↗</a>
+      <a class="flow-link" href="#systeme"><span data-i="jumpStatus">Was schon im Spiel ist</span><svg class="icon"><use href="#arrow"/></svg></a>
+    </div>
+    <div id="road-steps" class="road-steps"></div>
+  </div>
+</section>
+<section id="systeme" class="block systems" aria-labelledby="features-heading">
+  <div class="wrap">
+    <div class="dev-head">
+      <div>
+        <div class="label" data-i="testBuild">PC · Entwicklungsstand</div>
+        <h2 class="display" id="features-heading" data-i="featuresHeading">Systeme &amp; Features</h2>
+      </div>
+      <label class="find"><svg class="icon"><use href="#find"/></svg><input type="search" id="search" maxlength="75" placeholder="Features suchen" data-label="search" aria-label="Features suchen" autocomplete="off"></label>
+    </div>
+    <div class="feature-controls">
+      <div id="filters" class="dev-tabs" role="group" data-label="filter" aria-label="Entwicklungsstand">
+        <button data-state="built" aria-pressed="true"><span data-i="ready">Eingebaut</span> <b></b></button>
+        <button data-state="planned" aria-pressed="false"><span data-i="planned">Geplant</span> <b></b></button>
+      </div>
+      <p id="feature-intro"></p>
+    </div>
+    <div id="feature-list"></div>
+    <p id="found" class="sr" role="status"></p>
+    <button class="text-btn" id="clear" hidden data-i="clear">Suche zurücksetzen</button>
+    <noscript>Die Zitadelle umfasst zehn Hauptaufträge, sieben Nebenaufträge und drei Ausgänge. Geplant sind weitere Spieltests, Balancing und englische Texte. Die Übersicht und alle Bilder stehen mit JavaScript zur Verfügung.</noscript>
+  </div>
+</section>
+<section id="konto" class="block welcome" aria-labelledby="user-heading">
+  <div class="wrap">
+    <div class="label" data-i="player">Spielkonto</div>
+    <h2 class="display" id="user-heading">Userpanel</h2>
+    <div id="account-open" hidden>
+      <p data-i="benefit">Deine Spiel-ID gilt auch hier. Melde dich an, um deine Charaktere, Klassen und Stufen zu sehen.</p>
+      <div class="account-links">
+        <a class="btn filled" data-account="registrieren/" href="#konto"><svg class="icon"><use href="#player"/></svg><span data-i="signUp">Spielkonto erstellen</span></a>
+        <a class="btn dark" data-account="login/" href="#konto" data-i="signIn">Anmelden</a>
+      </div>
+    </div>
+    <div id="account-closed">
+      <p data-i="notOpen">Die öffentliche Registrierung und der Login sind noch geschlossen. Sobald der Zugang öffnet, kannst du hier deine Charaktere mit deiner Spiel-ID ansehen.</p>
+    </div>
+    <a class="channel-link" href="https://discord.gg/3mjRfKVjGZ" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#discord"/></svg><span data-i="join">Discord beitreten</span> ↗</a>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
    <div class="signature"><img src="assets/siegel.svg" alt="" width="48" height="44"><div>Heirs of the Red Light <span>Kal Legacy</span></div></div>
    <a href="#start" data-i="top">Zum Seitenanfang</a>
+   <a href="#konto">Userpanel</a>
    <a href="https://discord.com/channels/1570509189246222477/1570510719450095727" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#discord"/></svg><span data-i="channel">Update-Log für Mitglieder</span></a>
   </div>
 </footer>
+<dialog id="dev-lightbox" aria-labelledby="dev-caption">
+ <div class="lightbox">
+  <button class="close" type="button" data-label="close" aria-label="Schließen" autofocus><svg class="icon"><use href="#cross"/></svg></button>
+  <div class="viewpane"><img id="dev-large" alt=""></div>
+  <div class="captionbar">
+    <h2 class="display" id="dev-caption" aria-live="polite"></h2>
+    <div class="gallery-controls"><button type="button" class="text-btn" id="dev-prev" data-i="prev">Zurück</button><button type="button" class="text-btn" id="dev-next" data-i="next">Weiter</button></div>
+  </div>
+ </div>
+</dialog>
 <dialog id="viewer" aria-labelledby="caption" aria-describedby="image-description">
  <div class="lightbox">
   <button class="close" data-label="close" aria-label="Schließen" autofocus><svg class="icon"><use href="#cross"/></svg></button>
