@@ -206,8 +206,8 @@
     <div class="show-stage">
       <div class="dev-visual" data-kind="weather">
         <button id="enlarge" data-label="enlarge" aria-label="Motiv vergrößern" aria-haspopup="dialog">
-          <img id="dev-picture" src="assets/gate-54.jpg" alt="Schnee am Wachhoftor" width="1440" height="810" loading="lazy">
-          <img id="dev-before" loading="lazy" src="assets/gate-0.jpg" alt="" width="1440" height="810">
+          <img id="dev-picture" src="assets/gate-54.jpg" alt="Schnee am Wachhoftor" width="1440" height="810" loading="eager" fetchpriority="low">
+          <img id="dev-before" loading="eager" fetchpriority="low" src="assets/gate-0.jpg" alt="" width="1440" height="810">
           <span class="magnify"><svg class="icon"><use href="#expand"/></svg></span>
         </button>
         <div id="split">
