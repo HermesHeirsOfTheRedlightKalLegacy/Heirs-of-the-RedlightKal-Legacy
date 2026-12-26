@@ -197,3 +197,37 @@
  #filters{gap:14px}
  .dev-head .display,.road .display,.welcome .display{font-size:1.42rem}
 }
+/* Download */
+.actions{flex-wrap:wrap}
+.download .btn{width:fit-content;margin-top:24px}
+.steps{margin:26px 0 0;padding-left:1.4em;display:grid;gap:9px;line-height:1.6;max-width:62ch}
+.steps li::marker{color:var(--goldlight);font-weight:700}
+@media(max-width:560px){
+  .actions .btn{flex:1 1 42%}
+  .actions .filled{flex:1 1 100%}
+}
+.load-button.btn{min-height:40px;padding-inline:16px;gap:8px;font-size:clamp(.81rem,.86vw,.945rem)}
+.load-button.btn .icon{width:20px;height:20px}
+@media(max-width:1799px){
+ .user-button.btn,.btn.discord{width:42px;padding:0}
+ .user-button span,.btn.discord span{display:none}
+ .tools{gap:10px}
+}
+@media(max-width:1279px){
+ .load-button.btn{width:42px;padding:0}
+ .load-button span{display:none}
+}
+@media(max-width:580px){
+ .user-button.btn,.btn.discord,.load-button.btn{width:36px;min-height:36px}
+ .tools{gap:7px}
+}
+@media(max-width:409px){
+ .user-button.btn{display:none}
+ .btn.discord,.load-button.btn{width:32px;min-height:33px}
+ .tools{gap:6px}
+}
+@media(min-width:921px) and (max-width:1030px){
+ .topinner .tools .btn{width:35px;min-height:35px}
+ .tools{gap:5px}
+ .topinner{padding-inline:12px}
+}
